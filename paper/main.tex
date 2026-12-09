@@ -1,0 +1,535 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{15pt plus 4pt minus 3pt}
+\setlength{\intextsep}{14pt plus 4pt minus 3pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{2}
+\hypersetup{
+  pdftitle={Streamflow baselines and rainfall timing for river flood forecasting in Jamaica},
+  pdfauthor={Adrian Dunkley},
+  pdfsubject={Jamaican discharge baselines and Hurricane Melissa rainfall sensitivity},
+  pdfkeywords={Jamaica, streamflow, flood forecasting, Hurricane Melissa, CHIRPS}
+}
+\title{Streamflow baselines and rainfall timing for river flood forecasting in Jamaica}
+\author{Adrian Dunkley\\[4pt]
+  \small Climate Studies Group Mona, Department of Physics\\
+  \small The University of the West Indies, Mona, Jamaica\\
+  \small \href{mailto:adrian.dunkley@mymona.uwi.edu}{\nolinkurl{adrian.dunkley@mymona.uwi.edu}}}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study establishes reference scores and data checks for a Jamaican
+river flood forecasting trial. At Alligator Church on the Rio Grande,
+three daily discharge baselines were evaluated on 243 common dates in
+2000, with fitted parameters restricted to 1999 records. Persistence
+identified 8 of 12 high-flow days at a one-day lead, with a mean
+absolute error of 3.60 \(\mathrm{m^3\,s^{-1}}\). It identified 2 of 12 at five days.
+Across 26 watershed management units, the mean absolute difference
+between two final CHIRPS v3 rainfall variants for Hurricane Melissa was
+5.84 mm for 25--29 October 2025 totals and 29.58 mm on 28 October alone.
+Both variants allocate the same pentad totals among days, so the
+comparison measures sensitivity to daily allocation. A geographic screen
+also assigned the same nearest global model outlet to two Rio Grande
+gauges with different drainage areas. These findings inform a trial of
+daily global discharge forecasts with local gauge updates and a separate
+subdaily rainfall--runoff system. The proposed forecasting systems
+require testing against Jamaican observations.
+\end{abstract}
+
+\noindent\small\textbf{Keywords} Jamaica, river discharge, flood forecasting, Hurricane Melissa, nowcasting, streamflow verification\normalsize
+
+\section{Introduction}\label{introduction}
+
+Hurricane Melissa brought 817.1 mm of storm-total rainfall to Knock
+Patrick, Manchester, and caused freshwater flooding downstream in the
+Black River basin \citep{nhcMelissa}. In the national assessment, 41 of 57 weather
+stations recorded more rain on 25--29 October 2025 than their respective
+parish\textquotesingle s October mean for 1991--2020 \citep{eclacMelissa}. For
+warning purposes, the relevant forecast is when a particular reach will
+cross a threshold and how much time that leaves for a response.
+
+The Google--World Meteorological Organization (WMO) pilot tested whether
+national gauge records improve a globally trained river-flow model
+\citep{googleWmoPilot,wmoAi}. \citet{das2024} assessed a physics-guided model for
+rainfall at leads up to three hours. These studies address different
+forecast targets and timescales. We evaluate daily discharge baselines
+at a Jamaican gauge, quantify sensitivity to daily rainfall allocation
+during Melissa, and test whether proximity alone can match gauges to
+outlets in a global model archive. The results define baselines and
+input checks for a prospective trial.
+
+\subsection{Global river forecasts and local
+observations}\label{global-river-forecasts-and-local-observations}
+
+The WMO pilot began in 2023 and used historical records from 279 gauges
+supplied by national agencies in Czechia, Nigeria, Uruguay and Viet Nam.
+Its long short-term memory network used global weather inputs and
+catchment attributes, with training on roughly 15,000 publicly gauged
+catchments \citep{googleWmoPilot}. A peer-reviewed study of a predecessor model
+reported that the reliability of extreme riverine forecasts in ungauged basins
+at leads up to five days was comparable to or better than that of the Global
+Flood Awareness System (GloFAS) nowcast \citep{nearing2024}.
+
+Google reported that adding national historical records raised median
+Kling--Gupta efficiency (KGE) from 0.57 to 0.73 and Nash--Sutcliffe
+efficiency (NSE) from 0.51 to 0.64 across the benchmarked partner
+gauges. At withheld reaches connected to training gauges, the reported
+gains recovered 72\% of the KGE gap and 89\% of the NSE gap between
+ungauged and fully gauged settings \citep{googleWmoPilot}. These reaches can share
+catchment area or rainfall with reaches used for training. Transfer to a
+separate river network poses a different test.
+
+At leads of zero and one day, the Czech operational model performed
+better than Google\textquotesingle s locally trained model. It could use
+live river observations and planned releases. The comparison therefore
+combines differences in model design and information available at issue
+\citep{googleWmoPilot}. The reported pilot results cover the four participating
+countries. Google separately lists Jamaica in Flood Hub country coverage
+and upgraded the operational product to a semi-distributed model in
+November 2026 \citep{floodHubCoverage,googleFloodApi}. The technical report full text was
+inaccessible, so the pilot metrics are attributed to
+Google\textquotesingle s published account \citep{googleWmoPilot,wmoReport}.
+
+\subsection{Short-lead rainfall and
+runoff}\label{short-lead-rainfall-and-runoff}
+
+NowcastNet combines learned rainfall evolution with a physics-guided
+scheme that transports and updates precipitation fields \citep{zhang2023}. In the
+Tennessee Valley evaluation, \citet{das2024} compared its forecasts
+with High-Resolution Rapid Refresh (HRRR), optical-flow advection and
+persistence. They evaluated 30 heavy-rain events against the U.S.
+Multi-Radar Multi-Sensor rainfall estimate. For grid-cell rainfall above
+16 \(\mathrm{mm\,h^{-1}}\), the reported median critical success index was 0.30 for
+NowcastNet and 0.04 for HRRR. The study also found that NowcastNet could
+overestimate spatially aggregated rainfall as lead time increased. A
+displaced rain band can shift modelled rain between catchments and
+change predicted runoff. Grid-cell detection scores therefore give an
+incomplete account of a rainfall forecast's value for river modelling.
+
+\citet{mandal2016} coupled hurricane rainfall scenarios to the
+HEC-HMS hydrological model for the Hope River watershed in the context
+of Hurricane Ivan. \citet{townsend2020} modelled Hope River runoff
+at a monthly time step using historical flow records. A subdaily warning
+trial requires rainfall and river observations at intervals short enough
+to resolve the response and timestamps that establish when each input
+became available.
+
+\section{Study sites, data and
+methods}\label{study-sites-data-and-methods}
+
+\subsection{Candidate sites and
+observations}\label{candidate-sites-and-observations}
+
+The Water Resources Authority (WRA) lists 133 river gauges, including
+100 automatic and 33 manual stations \citep{wraServices}. The public database guide
+describes daily mean discharge exports and codes for special
+discharge conditions \citep{wraGuide}. The Lacovia portal
+showed year options from 1963 to 2026, but its export timed out, leaving
+record completeness unverified \citep{wraWis}. Jamaica commissioned Doppler
+radar at Cooper's Hill in October 2026 \citep{jisRadar}. Subdaily evaluation
+will require an archive check for scan coverage, rain-gauge calibration
+and delivery latency.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Jamaican trial sites and the evidence available for each. Watershed management units may contain multiple outlets. The Rio Grande management unit covers 281.8 \(\mathrm{km^2}\). The contributing area above the Alligator Church gauge is 65 \(\mathrm{km^2}\) \citep{wraBoundaries,wraGauges}.}
+\label{tab:sites}
+\begin{tabularx}{\linewidth}{p{0.19\linewidth}XX}
+\toprule
+\textbf{Site or basin} & \textbf{Evidence used or verified} & \textbf{Role in a Jamaican trial} \\
+\midrule
+Rio Grande at Alligator Church, Portland & Published WRA daily flow tables. Station 10120103 drains 65 \(\mathrm{km^2}\) \citep{kerr2002,wraGauges}. & Daily baseline evaluated here. Candidate for a longer-record test. \\
+Rio Cobre, including Bog Walk Gorge & Documented flood early-warning system and real-time water-level monitoring \citep{cdbBogWalk} & Candidate subdaily trial for river thresholds and road closure lead time. \\
+Black River at Lacovia, St Elizabeth & Historical WRA discharge cited in an environmental assessment. Melissa flooding documented downstream \citep{nhcMelissa,nepaPedro}. & Candidate daily trial and upstream-to-downstream routing test. \\
+Hope River, Kingston and St Andrew & Published rainfall--runoff studies and prior use of streamflow data \citep{mandal2016,townsend2020} & Candidate independent basin for a short-lead transfer test after data audit. \\
+Cabarita, Westmoreland & Melissa flood extent recorded. WRA lists a daily-flow station at Frome \citep{eclacMelissa,wraGauges}. & Candidate independent western basin. Discharge verification requires a matched gauge series. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Daily discharge baseline at Alligator
+Church}\label{daily-discharge-baseline-at-alligator-church}
+
+The 2002 \emph{Rapid Rural Appraisal of the Rio Grande Watershed}
+reproduces WRA daily flow tables for 1999 and 2000 in appendices A-1 and
+A-2 \citep{kerr2002}. The tables use cubic feet per second. Values were
+converted to \(\mathrm{m^3\,s^{-1}}\) using the exact cubic-foot conversion,
+0.028316846592 \(\mathrm{m^3\,ft^{-3}}\). Archive flags and row-label ambiguities were
+retained as separate fields. The 731 entries include 65 estimated values
+in 1999 and 95 in 2000. A separate reading of the indexed tables matched
+all 124 January and December values and flags across the two years. The
+indexed 1999 table text repeats a row label of 28 where the calendar
+sequence implies 29. Eleven entries were assigned that day by sequence
+and flagged. The primary analysis excluded estimated or ambiguous
+entries, leaving 290 eligible calibration values in 1999 and 271
+unflagged observations in 2000.
+
+For a daily forecast at lead \texttt{h}, persistence uses the eligible
+archived value exactly \texttt{h} calendar days before verification. A
+seasonal reference uses the median of 1999 daily values for the
+verification calendar month. The single reference year limits
+interpretation of the monthly values and the high-flow cutoff. A third
+baseline, reverting persistence, adds a fraction of the issue-date flow
+anomaly to the target month's median. For issue date \(t\), the estimate
+is \(\hat Q_{t+h}=\max(0,m_{t+h}+w_h(Q_t-m_t))\), where \(m\) denotes
+the 1999 median for the relevant calendar month. Each \(w_h\) minimizes
+squared residuals from 1999 flow anomalies under a bound of zero to one,
+using complete lagged pairs. The fitted weights were 0.454, 0.170 and
+0.120 at one, three and five days. All methods were scored on the same
+2000 dates, with eligible observations at verification and at all three
+lag dates in 2000. A sensitivity run included estimated and inferred
+values and refitted all benchmarks and the threshold. The lagged
+benchmarks assume that the completed daily value was available at the
+forecast issue time. The archive gives calendar dates without delivery
+timestamps.
+
+NSE measures squared error relative to observed variance. The original
+2009 KGE combines Pearson correlation and the ratios of forecast to
+observed standard deviations and means. A mean-flow forecast has an NSE
+of zero where the benchmark mean is calculated over the same
+verification data. Interpretation of KGE depends on the benchmark and
+its components \citep{gupta2009,knoben2019}. Mean absolute error (MAE) expresses the
+average magnitude of the error in \(\mathrm{m^3\,s^{-1}}\). For threshold detection, hits,
+misses and false alarms are counted at a fixed discharge cutoff derived
+solely from 1999. The critical success index (CSI) divides hits by the
+sum of hits, misses and false alarms. The cutoff defines high-flow days
+for retrospective scoring. Operational thresholds require independent
+determination.
+
+\subsection{Melissa rainfall over 26 watershed management
+units}\label{melissa-rainfall-over-26-watershed-management-units}
+
+Rainfall during Hurricane Melissa was reconstructed over all 26 WRA
+Watershed Management Units (WMUs) \citep{wraBoundaries}. The rainfall source was the
+Climate Hazards Center Infrared Precipitation with Station Data version
+3 (CHIRPS v3), a 0.05\ensuremath{^\circ} product. CHIRPS generates estimates for months
+and for pentads, normally five-day periods with a variable-length final
+period each month. The daily RNL variant partitions pentad rainfall
+using ERA5 and SAT uses NASA IMERG Late V07 \citep{chirpsDataset,funk2026}. The shared
+pentad totals constrain both variants, isolating the effect of daily
+allocation within each pentad.
+
+Final SAT and RNL daily GeoTIFFs were cropped around Jamaica for 25--31
+October. WRA polygons with invalid rings were repaired before
+intersection. Each native grid cell was intersected with each polygon in
+an equal-area projection (EPSG:6933). Daily basin rainfall was the sum
+of cell depths weighted by the intersected area, divided by the total
+area of cells valid across all days and both variants. The analysis
+compared five-day totals, the share falling on 28 October and the day of
+maximum rainfall. It also checked agreement across the complete 26--31
+October pentad, which has six calendar days at the end of the month. The
+25--29 October 2025 window matches the calendar dates used in the
+national assessment \citep{eclacMelissa}. The window crosses two CHIRPS pentads. The
+national assessment uses station measurements and parish climatologies.
+Formal point-to-grid validation would require matched locations,
+reporting windows and spatial support.
+
+\subsection{Screen for potential model-to-gauge
+matches}\label{screen-for-potential-model-to-gauge-matches}
+
+We extracted outlet coordinates from the November 2026 Google Runoff
+Reanalysis \& Reforecast release inside 17.6\ensuremath{^\circ}--18.7\ensuremath{^\circ}N and 78.5\ensuremath{^\circ}--75.9\ensuremath{^\circ}W
+and matched the outlet identifiers to model return-period records
+\citep{googleGrrr}. The coordinate file is labelled unofficial. We calculated
+great-circle distances to six WRA gauges and compared their nearest
+candidate identifiers and recorded drainage areas \citep{wraGauges}. The screen
+measured geographic proximity. Verifying a hydrological match requires
+river-network geometry and model drainage area.
+
+\section{Results}\label{results}
+
+\subsection{Skill of daily discharge
+baselines}\label{skill-of-daily-discharge-baselines}
+
+The strict comparison retained 243 of 366 target dates in 2000 (66.4\%).
+Twelve days exceeded 24.51 \(\mathrm{m^3\,s^{-1}}\), the linearly interpolated 95th
+percentile of eligible 1999 flows. The twelve days form five contiguous
+runs. At this threshold, persistence detected eight high-flow days at
+one day, four at three days and two at five days. False alarms increased
+from three at one day to eleven at five days. The highest archived daily
+flow in 2000, 196.32 \(\mathrm{m^3\,s^{-1}}\) on 22 December, remained in the strict
+verification sample (Figure~\ref{fig:flow}).
+
+One-day persistence had the lowest MAE and the highest KGE and NSE of
+the three methods at that lead (Table~\ref{tab:flow}). At three and five days,
+reverting persistence reduced MAE relative to both alternatives. It
+missed every high-flow day at those two leads. The strict filters
+retained one date each in March and June and three in September, when
+estimation flags were common. The strict sample may underrepresent high
+flows if flags were more common during those events. The inclusive
+sensitivity run retained 361 dates and found the same general fall in
+detections with lead. Persistence detected 16, 9 and 3 of 23 high-flow
+days at one, three and five days. The inclusive results depend partly on
+WRA-estimated flows and a recalculated threshold.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Daily discharge baselines at Alligator Church on 243 common dates in 2000. Gauge data are from WRA \citep{kerr2002}.}
+\label{tab:flow}
+\begin{tabularx}{\linewidth}{rXrrrrr}
+\toprule
+\textbf{Lead (days)} & \textbf{Baseline} & \textbf{MAE (\(\mathrm{m^3\,s^{-1}}\))} & \textbf{KGE} & \textbf{NSE} & \textbf{Hits / 12} & \textbf{False alarms} \\
+\midrule
+1 & Monthly median & 6.32 & \ensuremath{-}0.218 & \ensuremath{-}0.019 & 0 & 0 \\
+1 & Persistence & 3.60 & 0.466 & 0.411 & 8 & 3 \\
+1 & Reverting persistence & 4.42 & 0.197 & 0.284 & 5 & 0 \\
+3 & Monthly median & 6.32 & \ensuremath{-}0.218 & \ensuremath{-}0.019 & 0 & 0 \\
+3 & Persistence & 6.06 & 0.185 & \ensuremath{-}0.057 & 4 & 7 \\
+3 & Reverting persistence & 5.68 & \ensuremath{-}0.121 & 0.037 & 0 & 0 \\
+5 & Monthly median & 6.32 & \ensuremath{-}0.218 & \ensuremath{-}0.019 & 0 & 0 \\
+5 & Persistence & 7.13 & 0.066 & \ensuremath{-}0.287 & 2 & 11 \\
+5 & Reverting persistence & 6.04 & \ensuremath{-}0.185 & \ensuremath{-}0.0001 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.83\linewidth]{figures/rio_grande_benchmark.pdf}
+\caption{The 2000 Alligator Church daily flow archive and benchmark scores. The pale line includes WRA estimates. Dark markers indicate the common verification dates. The horizontal dashed line is the high-flow screening threshold derived from 1999. The lower panels compare MAE and KGE across the three baselines. Source data are from WRA \citep{kerr2002}.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Sensitivity of Melissa rainfall to the daily
+input}\label{sensitivity-of-melissa-rainfall-to-the-daily-input}
+
+All 26 polygons had essentially complete overlap with grid cells valid
+across both products. The effective area-weighted cell count, calculated
+as the inverse of the sum of squared normalized area weights, ranged
+from 3.4 to 59.2. The smallest units are therefore represented by only a
+few effectively weighted cells. Between 25 and 29 October, SAT basin
+totals ranged from 96.7 to 554.0 mm and RNL totals from 94.1 to 548.9 mm
+(Figure~\ref{fig:map}). The two variants ranked the 26 units almost identically
+(Spearman rank correlation 0.9993). Rio Grande ranked first in both. The
+mean absolute difference in unit totals was 5.84 mm, with a maximum of
+11.87 mm. Across the full 26--31 October pentad, the largest absolute
+difference was below 0.00004 mm. That close agreement follows from the
+shared pentad constraint.
+
+Daily distributions diverged even where event totals were similar. In
+the Rio Cobre unit, SAT assigned 63.5\% of its five-day rainfall to 28
+October and RNL assigned 50.2\% (Table~\ref{tab:rain}, Figure~\ref{fig:timing}). In Cabarita, the
+corresponding shares were 80.2\% and 71.9\%. RNL placed the daily
+maximum on 28 October in all 26 units. SAT did so in 25 units and put
+the Plantain Garden River maximum on 27 October. Across the 26 units,
+the mean absolute SAT--RNL difference for 28 October alone was 29.58 mm.
+The daily fields give different time series of water input to a runoff
+model. Daily rainfall cannot resolve the timing of a flood peak within a
+day.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Area-mean rainfall for five Jamaican watershed management units, 25--29 October 2025. Percentages use each variant's own five-day total. Sources are WRA and CHIRPS v3 \citep{wraBoundaries,chirpsDataset,funk2026}.}
+\label{tab:rain}
+\begin{tabularx}{\linewidth}{Xrrrrr}
+\toprule
+\textbf{Watershed unit} & \textbf{Area (\(\mathrm{km^2}\))} & \shortstack[r]{\textbf{SAT total}\\(mm)} & \shortstack[r]{\textbf{RNL total}\\(mm)} & \shortstack[r]{\textbf{SAT share}\\28 Oct. (\%)} & \shortstack[r]{\textbf{RNL share}\\28 Oct. (\%)} \\
+\midrule
+Rio Grande & 281.8 & 554.0 & 548.9 & 36.3 & 35.9 \\
+Hope River & 251.7 & 308.5 & 299.1 & 48.5 & 44.1 \\
+Rio Cobre & 1,249.9 & 295.2 & 284.0 & 63.5 & 50.2 \\
+Black River & 1,311.9 & 145.2 & 139.4 & 69.1 & 68.2 \\
+Cabarita River & 290.1 & 123.6 & 119.6 & 80.2 & 71.9 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/melissa_wmu_map.pdf}
+\caption{Rainfall reconstructed from CHIRPS v3 SAT over the 26 WRA Watershed Management Units, 25--29 October 2025. The colours indicate basin-average rainfall depth. Sources are WRA geometries and CHIRPS v3 \citep{wraBoundaries,chirpsDataset,funk2026}.}
+\label{fig:map}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.86\linewidth]{figures/melissa_wmu_timing.pdf}
+\caption{Daily rainfall in selected WRA units during Melissa. The two CHIRPS variants use different daily allocations of common pentad totals. Sources are WRA and CHIRPS v3 \citep{wraBoundaries,chirpsDataset,funk2026}.}
+\label{fig:timing}
+\end{figure}
+
+The NHC documented freshwater flooding along the Black River and in
+Montego Bay. The national assessment mapped flooding along the Black and
+Broad river valleys and in the Cabarita basin \citep{nhcMelissa,eclacMelissa}. Mapped flood
+extents can include river overflow, surface runoff and, near the coast,
+surge or backwater. The Melissa analysis contains rainfall estimates and
+lacks measured flood depths and event-time discharge for forecast
+verification.
+
+\subsection{Nearest outlets at two Rio Grande
+gauges}\label{nearest-outlets-at-two-rio-grande-gauges}
+
+The geographic screen found 103 candidate outlets with return-period
+records. The same model outlet was closest to Alligator Church and
+Fellowship, at distances of 4.00 and 2.63 km, respectively. The WRA
+drainage areas were 65 and 215 \(\mathrm{km^2}\). At Bog Walk, the closest candidate
+was 0.43 km from the Rio Cobre gauge. Even short distances cannot
+resolve whether a station and model outlet represent the same
+contributing area. The Rio Grande result rules out assigning both gauges
+to one model output solely by distance.
+
+\section{Forecast evaluation
+design}\label{forecast-evaluation-design}
+
+\subsection{Daily river flow and subdaily
+runoff}\label{daily-river-flow-and-subdaily-runoff}
+
+The daily trial would compare a frozen global model, a version trained
+with eligible Jamaican gauges and a version updated with live
+observations. Forecasts would cover leads of one to seven days.
+Real-time comparisons would document the age of stage observations and
+availability of diversion or release records. Where the same inputs can
+be provided to each model, a matched comparison would isolate the effect
+of model design. A comparison with the inputs each system normally
+receives would estimate operational value.
+
+A separate trial at leads up to three hours would use radar and gauge
+data that pass quality checks. Persistence, optical-flow extrapolation,
+a physics-guided nowcast and an issued numerical weather forecast would
+be routed through the same runoff model. The rainfall ensemble members
+would be routed separately to preserve uncertainty in storm timing and
+displacement. A sparse-input configuration would use measurements
+available during radar outages. IMERG Early typically arrives about four
+hours after observation, which limits its role in the three-hour trial
+to antecedent rainfall \citep{huffman2023}.
+
+A simple runoff model can start from the catchment water balance. For a
+time step of length \(\Delta t\), let \(S_t\) be catchment water storage
+in mm, \(P_t\) rainfall in mm, \(E_t\) evapotranspiration in mm, \(D_t\)
+net loss to deeper storage in mm, and \(R_t\) the depth of runoff routed
+through the gauged outlet in mm over that step. Then
+
+\[
+S_{t+1} = S_t + P_t - E_t - D_t - R_t, \quad
+Q_t = \frac{10^{-3} A}{\Delta t} R_t.
+\]
+
+Here \(A\) is contributing area in \(\mathrm{m^2}\), \(\Delta t\) is in seconds and
+\(Q_t\) is interval-mean discharge in \(\mathrm{m^3\,s^{-1}}\). Managed inflows and
+groundwater exchange would enter as explicit fluxes where relevant. A
+learned component could estimate infiltration or routing parameters
+within physical bounds. Held-out checks would measure the water-balance
+residual separately from prediction error. Verification in water level
+would require a valid rating curve or, where backwater or tides
+invalidate such a curve, a hydraulic model tested against observed
+stage.
+
+\subsection{Test splits and information at issue
+time}\label{test-splits-and-information-at-issue-time}
+
+The daily outputs would be discharge and the probability of threshold
+exceedance by lead. Daily comparators include persistence, a multi-year
+seasonal reference if records permit, and reach-matched forecasts from
+GloFAS, Flood Hub and national services. The Caribbean Institute for
+Meteorology and Hydrology publishes model guidance for Bog Walk
+\citep{cimh}. Its use as a comparator depends on access to the issue-time
+archive. Short-lead verification would measure first crossing, peak
+timing and peak stage or discharge.
+
+Three tests distinguish held-out years and storms, transfer to a
+withheld reach within a monitored river network, and transfer to a
+hydrologically separate basin. Nested catchments should remain grouped
+where their overlapping upstream areas would compromise independence.
+Preprocessing, thresholds and state updates would be fitted on training
+or validation folds. Quiet periods would remain in the test set so that
+false warnings can be estimated.
+
+Archived forecasts would be replayed at their original issue times.
+Inputs would carry valid, issue and receipt timestamps and quality
+flags. Revised flow records and reanalysis can be used for diagnosis.
+Their availability at issue time determines whether they qualify as
+inputs. Google\textquotesingle s released OpenHydroNet weights were
+trained without a temporal holdout \citep{openhydronet}. A temporal test within the
+pretraining interval would require fold-specific training. A spatial
+test would require a verified exclusion of the test network from
+pretraining. A prospective study could freeze the checkpoint before
+collecting forecast and verification records.
+
+\subsection{Forecast verification and a parallel
+trial}\label{forecast-verification-and-a-parallel-trial}
+
+Rainfall verification would cover catchment accumulations, event volume
+bias, timing error and fractions skill score at declared spatial scales.
+Discharge verification would include MAE, NSE, KGE and its components,
+and errors in peak magnitude and timing. Probabilistic evaluation would
+report continuous ranked probability and Brier scores, with reliability
+diagrams for threshold probabilities. Warning performance would be
+assessed by hits, misses, false alarms and lead to first observed
+crossing. Paired uncertainty intervals would resample whole storms or
+wet spells, with sample counts reported for each lead.
+
+Bog Walk has a documented warning workflow linking WRA, the
+Meteorological Service of Jamaica and the Office of Disaster
+Preparedness and Emergency Management \citep{wraServices,cdbBogWalk,odpem,fmiSoff}. A prospective
+parallel trial could record forecasts without changing public alerts.
+Agency review would set warning thresholds, acceptable false-alarm rates
+and minimum useful lead before the test. Logs would record gauge
+outages, model disagreement and input latency alongside each issued
+forecast.
+
+\section{Discussion}\label{discussion}
+
+At Alligator Church, reverting persistence reduced mean absolute error
+at three and five days, yet no high-flow day was captured at those
+leads. A score dominated by ordinary flows can favour a forecast that
+suppresses the high values of operational interest. With only five runs
+of high-flow days in the strict sample, transferable estimates of
+detection and false alarms will require a longer archive.
+
+For Melissa, the two rainfall products ranked watershed totals almost
+identically, while their daily allocations differed. Agreement over the
+five-day accumulation cannot establish when the water reached a basin.
+The variants share the same pentad input, and the comparison covers one
+storm. Gauge-adjusted radar and timestamped stage records would allow a
+direct test of whether finer rainfall timing changes threshold
+forecasts. Coastal sites also require tide or surge observations when
+backwater could affect stage.
+
+\section{Conclusion}\label{conclusion}
+
+A prospective Bog Walk trial would test whether a short-lead forecast
+adds useful warning time at a pre-agreed false-alarm rate. A daily model
+evaluation would compare reach-matched global forecasts with local
+baselines on common dates and measure high-flow detection alongside
+continuous errors. Longer Rio Grande and Black River records would let
+the daily trial distinguish performance at connected reaches from
+performance in separate basins.
+
+\section*{Data, code and declarations}\label{data-code-and-declarations}
+
+Daily WRA flow tables are reproduced in the NEPA-hosted Rio Grande
+report \citep{kerr2002}. Rainfall and management-unit boundaries are from CHIRPS
+v3 and WRA \citep{wraBoundaries,chirpsDataset,funk2026}. The companion repository package contains the
+analysis code, input subsets or retrieval instructions, verification
+tables and source provenance for all three analyses.
+
+\textbf{AI assistance} Generative AI assisted literature retrieval, data
+extraction, development of analysis code and manuscript drafting and
+editing.
+
+\input{references}
+\end{document}

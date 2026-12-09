@@ -1,0 +1,17 @@
+Title
+Streamflow baselines and rainfall timing for river flood forecasting in Jamaica
+
+Author
+Adrian Dunkley
+
+Affiliation
+Climate Studies Group Mona, Department of Physics, The University of the West Indies, Mona, Jamaica
+
+Correspondence
+adrian.dunkley@mymona.uwi.edu
+
+Proposed primary category
+physics.ao-ph
+
+Abstract
+This study establishes reference scores and data checks for a Jamaican river flood forecasting trial. At Alligator Church on the Rio Grande, three daily discharge baselines were evaluated on 243 common dates in 2000, with fitted parameters restricted to 1999 records. Persistence identified 8 of 12 high-flow days at a one-day lead, with a mean absolute error of 3.60 m³ s⁻¹. It identified 2 of 12 at five days. Across 26 watershed management units, the mean absolute difference between two final CHIRPS v3 rainfall variants for Hurricane Melissa was 5.84 mm for 25–29 October 2025 totals and 29.58 mm on 28 October alone. Both variants allocate the same pentad totals among days, so the comparison measures sensitivity to daily allocation. A geographic screen also assigned the same nearest global model outlet to two Rio Grande gauges with different drainage areas. These findings inform a trial of daily global discharge forecasts with local gauge updates and a separate subdaily rainfall–runoff system. The proposed forecasting systems require testing against Jamaican observations.

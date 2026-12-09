@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+.grrr-cache/
+.DS_Store
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+analysis/reach_matching/source_audit/
+
+# Source data obtained separately for local reproduction
+/analysis/melissa/raw/wmu.geojson
+/analysis/reach_matching/wra_stations.csv
+/analysis/rio_grande/rio_grande_alligator_church_daily.csv
+/analysis/reach_matching/grrr_candidate_outlets.csv
